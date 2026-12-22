@@ -16,7 +16,7 @@ export interface VATResult {
 /** Validate a VAT number given as one string, its country prefix first. */
 export function validateVAT(vat: string): VATResult;
 
-/** Validate a VAT number given as its country prefix and the rest, separately. */
+/** Validate a VAT number given as its country (VAT prefix or ISO 3166-1 alpha-2 code) and the rest, separately. */
 export function validateVATNumber(country: string, number: string): VATResult;
 
 /** The VAT prefix of a country, by its ISO 3166-1 alpha-2 code ("GR" → "EL", "CH" → "CHE"). */

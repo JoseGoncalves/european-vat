@@ -16,6 +16,7 @@ function checkAT(n) {
 
 export default {
 	name: 'Austria',
+	prefix: 'ATU',
 	regex: /^ATU(\d{8})$/,
 	check: checkAT,
 };

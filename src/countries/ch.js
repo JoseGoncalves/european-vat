@@ -14,6 +14,7 @@ function checkCH(n) {
 
 export default {
 	name: 'Switzerland',
+	prefix: 'CHE',
 	regex: /^CHE(\d{9})(?:MWST|TVA|IVA|TPV)?$/,
 	check: checkCH,
 	canonical: (n) => `CHE${n}`,

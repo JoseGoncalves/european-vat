@@ -1,3 +1,4 @@
+import { isDate } from '../dates.js';
 import { digitArray } from '../digits.js';
 
 // Latvia: LV + 11 digits — two types
@@ -13,8 +14,7 @@ function checkLV(n) {
 		const day = Number(n.slice(0, 2));
 		const month = Number(n.slice(2, 4));
 		const year = 1800 + 100 * Number(n[6]) + Number(n.slice(4, 6));
-		const date = new Date(Date.UTC(year, month - 1, day));
-		if (date.getUTCMonth() !== month - 1 || date.getUTCDate() !== day) return false;
+		if (!isDate(year, month, day)) return false;
 	}
 	const mults = [10, 5, 8, 4, 2, 1, 6, 3, 7, 9];
 	const total = digitArray(n.slice(0, 10)).reduce((sum, d, i) => sum + d * mults[i], 1);

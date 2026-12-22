@@ -1,4 +1,4 @@
-import { isArray, isNonEmptyStringAndNotWhitespace, isPlainObject } from '@sindresorhus/is';
+import { isArray, isNonEmptyStringAndNotWhitespace, isPlainObject, isString } from '@sindresorhus/is';
 import { COUNTRIES } from './countries/index.js';
 
 /**
@@ -23,11 +23,13 @@ export function validateVAT(vat) {
 
 	const match = normalised.match(country.regex);
 	if (!isArray(match)) {
+		// Some numbers are written with more than the two characters: ATU, CHE
+		const written = country.prefix && normalised.startsWith(country.prefix) ? country.prefix : prefix;
 		return {
 			valid: false,
 			country: prefix,
 			countryName: country.name,
-			number: normalised.slice(2),
+			number: normalised.slice(written.length),
 			error: 'Invalid format',
 		};
 	}
@@ -51,28 +53,36 @@ export function validateVAT(vat) {
 }
 
 /**
- * Validate a VAT number given as its country prefix and the rest, separately.
+ * Validate a VAT number given as its country and the rest, separately.
  *
- * @param {string} country - e.g. "PT", "ES", "EL" (case-insensitive)
+ * @param {string} country - its VAT prefix or ISO 3166-1 alpha-2 code, e.g. "PT", "EL" or "GR" (case-insensitive)
  * @param {string} number - the number without its country prefix
  * @returns {import('../index.js').VATResult}
  */
 export function validateVATNumber(country, number) {
-	return validateVAT(country + number);
+	if (!isNonEmptyStringAndNotWhitespace(country) || !isNonEmptyStringAndNotWhitespace(number)) {
+		return { valid: false, error: 'Input is empty or not a string' };
+	}
+	return validateVAT(vatPrefix(country.trim()) + number);
 }
 
 // The prefix a VAT number is written with, where it differs from the ISO code
-const VAT_PREFIXES = { GR: 'EL', CH: 'CHE' };
+const VAT_PREFIXES = new Map([
+	['GR', 'EL'],
+	['CH', 'CHE'],
+]);
 
 /**
  * The VAT prefix of a country, by its ISO 3166-1 alpha-2 code.
  * Greece uses EL (VAT Directive art. 215), Switzerland CHE (the UID's alpha-3).
  *
- * @param {string} iso2 - e.g. "PT", "GR", "CH"
+ * @param {string} iso2 - e.g. "PT", "GR", "CH" (case-insensitive)
  * @returns {string} e.g. "PT", "EL", "CHE"
  */
 export function vatPrefix(iso2) {
-	return VAT_PREFIXES[iso2] ?? iso2;
+	if (!isString(iso2)) return iso2;
+	const code = iso2.toUpperCase();
+	return VAT_PREFIXES.get(code) ?? code;
 }
 
 /**

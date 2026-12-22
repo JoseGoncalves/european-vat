@@ -49,11 +49,11 @@ Takes the whole number, country prefix first. Spaces and the punctuation `-` `.`
 
 ### `validateVATNumber(country, number)`
 
-The same, with the prefix and the rest given separately, as from a country picker and a text field.
+The same, with the country and the rest given separately, as from a country picker and a text field. The country is its VAT prefix or its ISO 3166-1 alpha-2 code: `EL` or `GR`, `CHE` or `CH`.
 
 ### `vatPrefix(iso2)`
 
-The prefix a country's VAT numbers start with, by its ISO 3166-1 alpha-2 code. It differs from that code for Greece (`EL`, as the EU VAT Directive writes it) and Switzerland (`CHE`); any other code comes back as it is.
+The prefix a country's VAT numbers start with, by its ISO 3166-1 alpha-2 code. It differs from that code for Greece (`EL`, as the EU VAT Directive writes it) and Switzerland (`CHE`); any other code comes back as it is, in upper case.
 
 ### `supportedCountries()`
 

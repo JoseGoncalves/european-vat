@@ -1,6 +1,6 @@
 import { digitArray } from '../digits.js';
 
-// Portugal: PT + 9 digits — MOD 11
+// Portugal: PT + 9 digits (never starting with 0) — MOD 11
 function checkPT(n) {
 	const mults = [9, 8, 7, 6, 5, 4, 3, 2];
 	let total = 0;
@@ -14,6 +14,6 @@ function checkPT(n) {
 
 export default {
 	name: 'Portugal',
-	regex: /^PT(\d{9})$/,
+	regex: /^PT([1-9]\d{8})$/,
 	check: checkPT,
 };

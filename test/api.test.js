@@ -1,5 +1,6 @@
 import { describe, expect, test } from 'vitest';
 import { supportedCountries, validateVAT, validateVATNumber, vatPrefix } from '../src/index.js';
+import numbers from './numbers.js';
 
 describe('validateVAT', () => {
 	test('returns the parts of a valid number', () => {
@@ -54,6 +55,19 @@ describe('validateVAT', () => {
 		},
 	);
 
+	test.each(['PT024895075', 'DK07440359'])('rejects %s, which starts with 0', (vat) => {
+		expect(validateVAT(vat)).toMatchObject({ valid: false, error: 'Invalid format' });
+	});
+
+	test.each([
+		['CHE10596917', '10596917'],
+		['CH105969179', '105969179'],
+		['ATU1424310', '1424310'],
+		['AT14243102', '14243102'],
+	])('leaves the prefix out of the number of the invalid %s', (vat, number) => {
+		expect(validateVAT(vat)).toMatchObject({ valid: false, number, error: 'Invalid format' });
+	});
+
 	test('drops the Swiss MWST/TVA/IVA/TPV suffix from the canonical spelling', () => {
 		expect(validateVAT('CHE-105.969.179 TVA')).toMatchObject({
 			valid: true,
@@ -84,6 +98,32 @@ describe('validateVATNumber', () => {
 	test('takes the prefix and the number separately', () => {
 		expect(validateVATNumber('pt', '502 011 378')).toEqual(validateVAT('PT502011378'));
 	});
+
+	test.each([
+		['CH', '105969179', 'CHE105969179'],
+		['CHE', '105969179', 'CHE105969179'],
+		['GR', '094051189', 'EL094051189'],
+		['EL', '094051189', 'EL094051189'],
+		[' gr ', '094051189', 'EL094051189'],
+	])('takes the country as a VAT prefix or an ISO code: %j', (country, number, vat) => {
+		expect(validateVATNumber(country, number)).toMatchObject({ valid: true, vat });
+	});
+
+	test.each(supportedCountries())('takes $code as supportedCountries gives it', ({ code }) => {
+		const { number, vat } = validateVAT(numbers[code].valid[0]);
+		const rest = code === 'AT' ? `U${number}` : number;
+		expect(validateVATNumber(code, rest)).toMatchObject({ valid: true, vat });
+	});
+
+	test.each([
+		['PT', undefined],
+		['PT', null],
+		['PT', ' '],
+		[undefined, '502011378'],
+		['', '502011378'],
+	])('refuses %j, %j', (country, number) => {
+		expect(validateVATNumber(country, number)).toEqual({ valid: false, error: 'Input is empty or not a string' });
+	});
 });
 
 describe('vatPrefix', () => {
@@ -91,6 +131,9 @@ describe('vatPrefix', () => {
 		['PT', 'PT'],
 		['GR', 'EL'],
 		['CH', 'CHE'],
+		['gr', 'EL'],
+		['pt', 'PT'],
+		['constructor', 'CONSTRUCTOR'],
 	])('%s → %s', (iso2, prefix) => {
 		expect(vatPrefix(iso2)).toBe(prefix);
 	});

@@ -1,3 +1,4 @@
+import { isDate } from '../dates.js';
 import { digitArray } from '../digits.js';
 
 // Czech Republic: CZ + 8-10 digits — legal entities (8), special cases (9,
@@ -44,9 +45,7 @@ function checkBirthNumber(n) {
 
 	if (month > 50) month -= 50;
 	if (!old && month > 20) month -= 20;
-	if (month < 1 || month > 12) return false;
-	const daysInMonth = new Date(Date.UTC(year, month, 0)).getUTCDate();
-	if (day < 1 || day > daysInMonth) return false;
+	if (!isDate(year, month, day)) return false;
 
 	// MOD 11, a remainder of 10 giving 0 (in some older numbers)
 	return old || (Number(n.slice(0, 9)) % 11) % 10 === Number(n[9]);
