@@ -34,7 +34,7 @@ supportedCountries(); // [{ code: 'AT', name: 'Austria' }, …]
 
 ### `validateVAT(vat)`
 
-Takes the whole number, country prefix first. Spaces, hyphens and dots are ignored, and so is case. Returns:
+Takes the whole number, country prefix first. Spaces and the punctuation `-` `.` `:` `/` `(` `)` are ignored, and so is case: `DK: 21599336`, `CZ 800101/0006` and `BE (0)468.561.072` are all read. Returns:
 
 | Field         | When              | Value                                                                      |
 | ------------- | ----------------- | -------------------------------------------------------------------------- |

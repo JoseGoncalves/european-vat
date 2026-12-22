@@ -16,6 +16,14 @@ describe('validateVAT', () => {
 		expect(validateVAT(' pt 502-011.378 ')).toMatchObject({ valid: true, vat: 'PT502011378' });
 	});
 
+	test.each([
+		['DK: 21599336', 'DK21599336'],
+		['CZ 800101/0006', 'CZ8001010006'],
+		['BE (0)468.561.072', 'BE0468561072'],
+	])('ignores the punctuation in %s', (input, vat) => {
+		expect(validateVAT(input)).toMatchObject({ valid: true, vat });
+	});
+
 	test.each([undefined, null, 42, '', '   '])('refuses %j', (input) => {
 		expect(validateVAT(input)).toEqual({ valid: false, error: 'Input is empty or not a string' });
 	});

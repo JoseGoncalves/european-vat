@@ -3,7 +3,7 @@ import { COUNTRIES } from './countries/index.js';
 
 /**
  * Validate a VAT number given as one string, its country prefix first.
- * Spaces, hyphens and dots are ignored, and so is case.
+ * Spaces and the punctuation - . : / ( ) are ignored, and so is case.
  *
  * @param {string} vat - e.g. "PT502011378", "PT 502 011 378", "de345789003"
  * @returns {import('../index.js').VATResult}
@@ -13,7 +13,7 @@ export function validateVAT(vat) {
 		return { valid: false, error: 'Input is empty or not a string' };
 	}
 
-	const normalised = vat.toUpperCase().replace(/[\s\-.]/g, '');
+	const normalised = vat.toUpperCase().replace(/[\s\-.:/()]/g, '');
 	const prefix = normalised.slice(0, 2);
 	const country = COUNTRIES[prefix];
 
