@@ -47,6 +47,10 @@ describe('validateVAT', () => {
 		});
 	});
 
+	test('restores the leading 0 of an 8-digit Greek number', () => {
+		expect(validateVAT('EL 94051189')).toMatchObject({ valid: true, number: '94051189', vat: 'EL094051189' });
+	});
+
 	test('keeps the U of an Austrian number', () => {
 		expect(validateVAT('ATU14243102')).toMatchObject({ valid: true, number: '14243102', vat: 'ATU14243102' });
 	});
