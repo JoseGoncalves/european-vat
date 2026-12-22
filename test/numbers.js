@@ -1,0 +1,58 @@
+// Numbers for each country. `valid` pass, `invalid` have the right format but a
+// wrong check digit. Most are from python-stdnum's test data
+// (https://github.com/arthurdejong/python-stdnum/tree/master/tests), a few
+// invalid ones are a valid number with a digit changed. Kinds that identify a
+// private person (birth-date numbers, personal tax ids) are made up instead:
+// they pass or fail the checksum, but are no one's.
+export default {
+	AT: { valid: ['ATU14243102', 'ATU54299806', 'ATU65020906'], invalid: ['ATU14343102'] },
+	BE: { valid: ['BE0202239951', 'BE0441928931', 'BE444503092'], invalid: ['BE0406139583'] },
+	BG: {
+		valid: ['BG103873594', 'BG131202360', 'BG200182590', 'BG8001010000'],
+		invalid: ['BG131172009', 'BG8001010001'],
+	},
+	CH: { valid: ['CHE176814975MWST', 'CHE108113335MWST', 'CHE112487804MWST'], invalid: ['CHE276814975MWST'] },
+	CY: { valid: ['CY10246672X', 'CY10285193Z', 'CY10189098G'], invalid: ['CY10246672F'] },
+	CZ: {
+		valid: ['CZ25123891', 'CZ61467839', 'CZ26780259', 'CZ530101000', 'CZ8001010006', 'CZ600000008'],
+		invalid: ['CZ25557481', 'CZ530101001', 'CZ8001010000', 'CZ600000000'],
+	},
+	DE: { valid: ['DE113866163', 'DE168347747', 'DE811125440'], invalid: ['DE125014855'] },
+	DK: { valid: ['DK10503280', 'DK26097789', 'DK20045272'], invalid: ['DK11965658'] },
+	EE: { valid: ['EE100931558', 'EE100594102', 'EE101031389'], invalid: ['EE100941558'] },
+	EL: { valid: ['EL039868210', 'EL094263543', 'EL999107669'], invalid: ['EL094013834'] },
+	ES: {
+		valid: ['ESQ0818001J', 'ESB79110482', 'ESW4003922D', 'ES12345678Z', 'ESX1234567L', 'ESK1234567L'],
+		invalid: ['ESA48951310', 'ES12345678A', 'ESX1234567A', 'ESK1234567A'],
+	},
+	FI: { valid: ['FI02459042', 'FI20194885', 'FI22291259'], invalid: ['FI12459042'] },
+	FR: { valid: ['FR04409414364', 'FR63334214293', 'FR40303265045'], invalid: ['FR04409414264'] },
+	GB: { valid: ['GB002425728', 'GB521676352', 'GB829959459'], invalid: ['GB102425728'] },
+	HR: { valid: ['HR33392005961', 'HR81793146560'], invalid: ['HR33392005962'] },
+	HU: { valid: ['HU12509403', 'HU12840937', 'HU10402434'], invalid: ['HU22509403'] },
+	IE: { valid: ['IE1234567T', 'IE1234567FA', 'IE1A23456W'], invalid: ['IE1234567A', 'IE1234567AA', 'IE1A23456A'] },
+	IT: { valid: ['IT01404480202', 'IT01687870137', 'IT05460820961'], invalid: ['IT11404480202'] },
+	LT: {
+		valid: ['LT119511515', 'LT250266219', 'LT354991917', 'LT100000000001'],
+		invalid: ['LT219511515', 'LT100000000000'],
+	},
+	LU: { valid: ['LU10059929', 'LU15027442', 'LU21989666'], invalid: ['LU20059929'] },
+	LV: {
+		valid: ['LV40003521600', 'LV40003777428', 'LV44103040262', 'LV01018010000', 'LV32000000008'],
+		invalid: ['LV40003189715', 'LV01018010001', 'LV32000000000'],
+	},
+	MT: { valid: ['MT10396417', 'MT16134207', 'MT19661023'], invalid: ['MT20396417'] },
+	NL: { valid: ['NL001241643B01', 'NL001162938B28', 'NL009093503B01'], invalid: ['NL101241643B01'] },
+	PL: { valid: ['PL5211355116', 'PL7010098470', 'PL7881154591'], invalid: ['PL6211355116'] },
+	PT: { valid: ['PT500019720', 'PT502971142', 'PT507859146'], invalid: ['PT600019720'] },
+	RO: { valid: ['RO11358544', 'RO18779508', 'RO4257679'], invalid: ['RO21358544'] },
+	SE: {
+		valid: ['SE202100500001', 'SE556433592401', 'SE556644662001', 'SE800101000101'],
+		invalid: ['SE302100500001', 'SE800101000001'],
+	},
+	SI: { valid: ['SI26808498', 'SI50223054', 'SI73567906'], invalid: ['SI36808498'] },
+	SK: {
+		valid: ['SK2022749619', 'SK2020257679', 'SK2021853504', 'SK1020000003'],
+		invalid: ['SK3022749619', 'SK1020000000'],
+	},
+};

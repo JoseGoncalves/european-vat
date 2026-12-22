@@ -1,0 +1,38 @@
+version: 2
+updates:
+  - package-ecosystem: 'npm'
+    directory: '/'
+    schedule:
+      interval: 'daily'
+      time: '18:00'
+      timezone: 'Europe/Lisbon'
+    cooldown:
+      default-days: 2
+    open-pull-requests-limit: 10
+    commit-message:
+      prefix: 'chore'
+    ignore:
+      - dependency-name: '@sindresorhus/is'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'eslint'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@eslint/*'
+        update-types: ['version-update:semver-major']
+    groups:
+      lint:
+        patterns:
+          - 'eslint'
+          - '@eslint/*'
+          - 'globals'
+      test:
+        patterns:
+          - 'vitest'
+      format:
+        patterns:
+          - 'prettier'
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+    commit-message:
+      prefix: 'chore'

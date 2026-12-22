@@ -1,0 +1,40 @@
+name: Wrong result
+description: A VAT number this library gets wrong
+labels: ['bug']
+body:
+  - type: input
+    id: number
+    attributes:
+      label: VAT number
+      description: A business's number (public), never a private person's.
+      placeholder: PT505002892
+    validations:
+      required: true
+  - type: dropdown
+    id: expected
+    attributes:
+      label: Expected result
+      options:
+        - Valid
+        - Invalid
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What validateVAT returned
+      render: json
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: How you know
+      description: A VIES or national-register result, or the rule from an official specification (a link).
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version
+      placeholder: 0.1.0

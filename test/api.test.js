@@ -1,0 +1,78 @@
+import { describe, expect, test } from 'vitest';
+import { supportedCountries, validateVAT, validateVATNumber, vatPrefix } from '../src/index.js';
+
+describe('validateVAT', () => {
+	test('returns the parts of a valid number', () => {
+		expect(validateVAT('PT502011378')).toEqual({
+			valid: true,
+			country: 'PT',
+			countryName: 'Portugal',
+			number: '502011378',
+			vat: 'PT502011378',
+		});
+	});
+
+	test('ignores spaces, hyphens, dots and case', () => {
+		expect(validateVAT(' pt 502-011.378 ')).toMatchObject({ valid: true, vat: 'PT502011378' });
+	});
+
+	test.each([undefined, null, 42, '', '   '])('refuses %j', (input) => {
+		expect(validateVAT(input)).toEqual({ valid: false, error: 'Input is empty or not a string' });
+	});
+
+	test('refuses an unknown prefix', () => {
+		expect(validateVAT('XX123')).toEqual({ valid: false, error: 'Unknown country prefix: XX' });
+	});
+
+	test('tells a wrong format from a wrong check digit', () => {
+		expect(validateVAT('PT50201137')).toEqual({
+			valid: false,
+			country: 'PT',
+			countryName: 'Portugal',
+			number: '50201137',
+			error: 'Invalid format',
+		});
+		expect(validateVAT('PT502011379')).toMatchObject({
+			valid: false,
+			number: '502011379',
+			error: 'Invalid checksum',
+		});
+	});
+
+	test('drops the Swiss MWST/TVA/IVA/TPV suffix from the canonical spelling', () => {
+		expect(validateVAT('CHE-105.969.179 TVA')).toMatchObject({
+			valid: true,
+			number: '105969179',
+			vat: 'CHE105969179',
+		});
+	});
+
+	test('keeps the U of an Austrian number', () => {
+		expect(validateVAT('ATU14243102')).toMatchObject({ valid: true, number: '14243102', vat: 'ATU14243102' });
+	});
+});
+
+describe('validateVATNumber', () => {
+	test('takes the prefix and the number separately', () => {
+		expect(validateVATNumber('pt', '502 011 378')).toEqual(validateVAT('PT502011378'));
+	});
+});
+
+describe('vatPrefix', () => {
+	test.each([
+		['PT', 'PT'],
+		['GR', 'EL'],
+		['CH', 'CHE'],
+	])('%s → %s', (iso2, prefix) => {
+		expect(vatPrefix(iso2)).toBe(prefix);
+	});
+});
+
+describe('supportedCountries', () => {
+	test('lists the 27 EU member states, the United Kingdom and Switzerland', () => {
+		const codes = supportedCountries().map(({ code }) => code);
+		expect(codes).toHaveLength(29);
+		expect(codes).toEqual(expect.arrayContaining(['EL', 'GB', 'CH']));
+		expect(codes).not.toContain('GR');
+	});
+});

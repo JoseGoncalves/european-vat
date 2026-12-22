@@ -1,0 +1,86 @@
+# european-vat
+
+Format and check-digit validation of VAT identification numbers for the 27 EU member states, the United Kingdom and Switzerland. It runs in Node.js and the browser, makes no network calls, and depends only on [`@sindresorhus/is`](https://github.com/sindresorhus/is).
+
+It checks that a number **can** exist: right length and characters for its country, and a correct check digit. Whether a business actually holds it is a question for the tax authorities: [VIES](https://ec.europa.eu/taxation_customs/vies/) for EU numbers, HMRC for UK ones and the [UID register](https://www.uid.admin.ch/) for Swiss ones.
+
+## Install
+
+```sh
+npm install european-vat
+```
+
+ESM only; Node.js 22 or later. Type definitions are included.
+
+## Usage
+
+```js
+import { validateVAT, validateVATNumber, vatPrefix, supportedCountries } from 'european-vat';
+
+validateVAT('PT 505 002 892');
+// { valid: true, country: 'PT', countryName: 'Portugal', number: '505002892', vat: 'PT505002892' }
+
+validateVAT('PT505002893');
+// { valid: false, country: 'PT', countryName: 'Portugal', number: '505002893', error: 'Invalid checksum' }
+
+validateVAT('XX123');
+// { valid: false, error: 'Unknown country prefix: XX' }
+
+validateVATNumber('PT', '505002892'); // the same as validateVAT('PT505002892')
+
+vatPrefix('GR'); // 'EL': the prefix a country's VAT numbers are written with, by its ISO 3166-1 code
+supportedCountries(); // [{ code: 'AT', name: 'Austria' }, …]
+```
+
+### `validateVAT(vat)`
+
+Takes the whole number, country prefix first. Spaces, hyphens and dots are ignored, and so is case. Returns:
+
+| Field         | When              | Value                                                                      |
+| ------------- | ----------------- | -------------------------------------------------------------------------- |
+| `valid`       | always            | `true` when the format and the check digits are right                      |
+| `country`     | known prefix      | the first two characters: `PT`, `EL` for Greece, `CH` for Switzerland      |
+| `countryName` | known prefix      | the country's English name                                                 |
+| `number`      | known prefix      | the number without its prefix and separators                               |
+| `vat`         | valid number only | the whole number in one spelling, to store or compare numbers by           |
+| `error`       | invalid only      | `Input is empty or not a string`, `Unknown country prefix: XX`, `Invalid format` or `Invalid checksum` |
+
+`vat` is the input without separators, except that Swiss numbers drop their `MWST`/`TVA`/`IVA`/`TPV` suffix.
+
+### `validateVATNumber(country, number)`
+
+The same, with the prefix and the rest given separately, as from a country picker and a text field.
+
+### `vatPrefix(iso2)`
+
+The prefix a country's VAT numbers start with, by its ISO 3166-1 alpha-2 code. It differs from that code for Greece (`EL`, as the EU VAT Directive writes it) and Switzerland (`CHE`); any other code comes back as it is.
+
+### `supportedCountries()`
+
+The supported countries as `{ code, name }`, `code` being what `validateVAT` returns as `country`.
+
+## Supported countries
+
+Austria, Belgium, Bulgaria, Croatia, Cyprus, the Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, the Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain and Sweden; the United Kingdom (including branch traders, government departments and health authorities) and Switzerland (UID, with or without its suffix).
+
+Not supported: EU OSS scheme numbers (`EU…`) and Romanian personal numeric codes (CNP) used as VAT numbers.
+
+## Testing
+
+`npm test` runs the test suite: valid and invalid numbers for every country, and numbers [jsvat](https://github.com/se-panfilov/jsvat) gets wrong. `npm run test:stdnum` downloads [python-stdnum](https://github.com/arthurdejong/python-stdnum)'s current test numbers (about 700 valid and 100 invalid) and checks that this library agrees with them; a weekly workflow runs it too.
+
+## Background
+
+This library started as the validator of two web apps, written to replace jsvat when it stopped being maintained (it is now archived). Its checksums were written from these sources and checked against python-stdnum's results:
+
+- [VAT identification number](https://en.wikipedia.org/wiki/VAT_identification_number) on Wikipedia, for the formats and checksum algorithms
+- [python-stdnum](https://github.com/arthurdejong/python-stdnum), whose test data the tests use
+- [jsvat](https://github.com/se-panfilov/jsvat), as a cross-reference
+
+## Contributing
+
+Bug reports are welcome, above all a real number this library gets wrong: see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## License
+
+[MIT](LICENSE)

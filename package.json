@@ -1,0 +1,61 @@
+{
+	"name": "european-vat",
+	"version": "0.1.0",
+	"description": "Format and check-digit validation of VAT numbers for the 27 EU member states, the United Kingdom and Switzerland",
+	"author": "José Miguel Gonçalves <jose.goncalves@inov.pt>",
+	"homepage": "https://github.com/JoseGoncalves/european-vat",
+	"repository": {
+		"type": "git",
+		"url": "git+ssh://git@github.com/JoseGoncalves/european-vat.git"
+	},
+	"bugs": "https://github.com/JoseGoncalves/european-vat/issues",
+	"scripts": {
+		"test": "vitest run",
+		"test:watch": "vitest",
+		"test:stdnum": "node scripts/check-stdnum.js",
+		"lint": "eslint . --max-warnings=0",
+		"lint:fix": "npm run lint -- --fix",
+		"format": "prettier --write .",
+		"format:check": "prettier --check ."
+	},
+	"type": "module",
+	"exports": {
+		".": {
+			"types": "./index.d.ts",
+			"default": "./src/index.js"
+		}
+	},
+	"types": "./index.d.ts",
+	"files": [
+		"src/",
+		"index.d.ts"
+	],
+	"sideEffects": false,
+	"keywords": [
+		"vat",
+		"vat-number",
+		"vatin",
+		"tax-id",
+		"validation",
+		"checksum",
+		"eu",
+		"europe",
+		"uk",
+		"switzerland",
+		"jsvat"
+	],
+	"license": "MIT",
+	"dependencies": {
+		"@sindresorhus/is": "^8.1.0"
+	},
+	"engines": {
+		"node": ">=22"
+	},
+	"devDependencies": {
+		"@eslint/js": "^10.0.1",
+		"eslint": "^10.17.0",
+		"globals": "^17.15.0",
+		"prettier": "^3.10.3",
+		"vitest": "^5.1.2"
+	}
+}
