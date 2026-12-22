@@ -1,9 +1,10 @@
 import { digitArray } from '../digits.js';
 
-// Lithuania: LT + 9 or 12 digits
+// Lithuania: LT + 9 or 12 digits, the last but one always 1
 function checkLT(n) {
+	if (n.at(-2) !== '1') return false;
 	if (n.length === 9) {
-		// Legal entities (ends in 1)
+		// Legal entities
 		const mults1 = [1, 2, 3, 4, 5, 6, 7, 8, 0];
 		const mults2 = [3, 4, 5, 6, 7, 8, 9, 1, 0];
 		const d = digitArray(n);
@@ -22,7 +23,7 @@ function checkLT(n) {
 		return check === d[8];
 	}
 	if (n.length === 12) {
-		// Temporarily registered (ends in 1)
+		// Temporarily registered
 		const mults1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 2];
 		const mults2 = [3, 4, 5, 6, 7, 8, 9, 1, 2, 3, 4];
 		const d = digitArray(n);
