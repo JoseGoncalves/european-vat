@@ -33,6 +33,10 @@ export function validateVAT(vat) {
 	}
 
 	const number = match[1];
+	// All zeros passes most checksums, but no country issues it
+	if (/^0+$/.test(number)) {
+		return { valid: false, country: prefix, countryName: country.name, number, error: 'Invalid format' };
+	}
 	if (!country.check(number)) {
 		return { valid: false, country: prefix, countryName: country.name, number, error: 'Invalid checksum' };
 	}

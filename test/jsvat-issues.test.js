@@ -16,6 +16,7 @@ test.each([
 	['FRK7399859312', 'jsvat #134'],
 	['FRL7399859412', 'jsvat #134'],
 	['PL1234567890', 'jsvat #131'],
+	['PL0000000000', 'jsvat #131'],
 	['LV01018010001', 'jsvat accepts it'],
 	['NL009122746B00', 'jsvat accepts it'],
 ])('rejects %s (%s)', (vat) => {

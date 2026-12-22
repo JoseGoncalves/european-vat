@@ -47,6 +47,13 @@ describe('validateVAT', () => {
 		});
 	});
 
+	test.each(['PL0000000000', 'PT000000000', 'GB000000000', 'CHE000000000', 'NL000000000B01', 'SE000000000001'])(
+		'rejects %s, made of zeros',
+		(vat) => {
+			expect(validateVAT(vat).valid).toBe(false);
+		},
+	);
+
 	test('drops the Swiss MWST/TVA/IVA/TPV suffix from the canonical spelling', () => {
 		expect(validateVAT('CHE-105.969.179 TVA')).toMatchObject({
 			valid: true,
