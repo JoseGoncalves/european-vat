@@ -1,6 +1,6 @@
 # european-vat
 
-Format and check-digit validation of VAT identification numbers for the 27 EU member states, the United Kingdom and Switzerland. It runs in Node.js and the browser, makes no network calls, and depends only on [`@sindresorhus/is`](https://github.com/sindresorhus/is).
+Format and check-digit validation of VAT identification numbers for the 27 EU member states, the United Kingdom and Switzerland. It runs in Node.js and the browser, and makes no network calls.
 
 It checks that a number **can** exist: right length and characters for its country, and a correct check digit. Whether a business actually holds it is a question for the tax authorities: [VIES](https://ec.europa.eu/taxation_customs/vies/) for EU numbers, HMRC for UK ones and the [UID register](https://www.uid.admin.ch/) for Swiss ones.
 
