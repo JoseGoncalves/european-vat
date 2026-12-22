@@ -69,10 +69,10 @@ describe('vatPrefix', () => {
 });
 
 describe('supportedCountries', () => {
-	test('lists the 27 EU member states, the United Kingdom and Switzerland', () => {
+	test('lists the 27 EU member states, the United Kingdom, Northern Ireland and Switzerland', () => {
 		const codes = supportedCountries().map(({ code }) => code);
-		expect(codes).toHaveLength(29);
-		expect(codes).toEqual(expect.arrayContaining(['EL', 'GB', 'CH']));
+		expect(codes).toHaveLength(30);
+		expect(codes).toEqual(expect.arrayContaining(['EL', 'GB', 'XI', 'CH']));
 		expect(codes).not.toContain('GR');
 	});
 });

@@ -7,6 +7,7 @@ test.each([
 	['BE1006023325', 'jsvat #135'],
 	['BE1001686633', 'jsvat #129'],
 	['FRK7399859412', 'jsvat #134'],
+	['XI432525179', 'jsvat #118'],
 ])('accepts %s (%s)', (vat) => {
 	expect(validateVAT(vat).valid).toBe(true);
 });

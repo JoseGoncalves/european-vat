@@ -27,6 +27,7 @@ import si from './si.js';
 import sk from './sk.js';
 import gb from './gb.js';
 import ch from './ch.js';
+import xi from './xi.js';
 
 // Keyed by the two characters a VAT number starts with
 export const COUNTRIES = {
@@ -59,4 +60,5 @@ export const COUNTRIES = {
 	SK: sk,
 	GB: gb,
 	CH: ch,
+	XI: xi,
 };

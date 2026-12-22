@@ -61,7 +61,7 @@ The supported countries as `{ code, name }`, `code` being what `validateVAT` ret
 
 ## Supported countries
 
-Austria, Belgium, Bulgaria, Croatia, Cyprus, the Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, the Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain and Sweden; the United Kingdom (including branch traders, government departments and health authorities) and Switzerland (UID, with or without its suffix).
+Austria, Belgium, Bulgaria, Croatia, Cyprus, the Czech Republic, Denmark, Estonia, Finland, France, Germany, Greece, Hungary, Ireland, Italy, Latvia, Lithuania, Luxembourg, Malta, the Netherlands, Poland, Portugal, Romania, Slovakia, Slovenia, Spain and Sweden; the United Kingdom (including branch traders, government departments and health authorities), Northern Ireland (`XI`, which takes the same numbers) and Switzerland (UID, with or without its suffix).
 
 Not supported: EU OSS scheme numbers (`EU…`) and Romanian personal numeric codes (CNP) used as VAT numbers.
 

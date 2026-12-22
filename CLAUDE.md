@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-`european-vat` validates the format and check digits of VAT numbers for the 27 EU member states, the United Kingdom (`GB`) and Switzerland (`CHE`). Plain JavaScript, ESM only, no build step: the package ships `src/` and the hand-written `index.d.ts`. Its one runtime dependency is `@sindresorhus/is`, used for all type checks.
+`european-vat` validates the format and check digits of VAT numbers for the 27 EU member states, the United Kingdom (`GB`, and `XI` for Northern Ireland) and Switzerland (`CHE`). Plain JavaScript, ESM only, no build step: the package ships `src/` and the hand-written `index.d.ts`. Its one runtime dependency is `@sindresorhus/is`, used for all type checks.
 
 Apps store the returned `vat` string as an identifier and match records on it, so **a change to the canonical `vat` of a number that is already valid is a breaking change** (`breaking:` commit), even if the number stays valid.
 
