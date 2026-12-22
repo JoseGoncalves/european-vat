@@ -51,6 +51,10 @@ describe('validateVAT', () => {
 		expect(validateVAT('EL 94051189')).toMatchObject({ valid: true, number: '94051189', vat: 'EL094051189' });
 	});
 
+	test('restores the leading zeros of a short Dutch number', () => {
+		expect(validateVAT('NL4495445B01')).toMatchObject({ valid: true, number: '4495445B01', vat: 'NL004495445B01' });
+	});
+
 	test('keeps the U of an Austrian number', () => {
 		expect(validateVAT('ATU14243102')).toMatchObject({ valid: true, number: '14243102', vat: 'ATU14243102' });
 	});

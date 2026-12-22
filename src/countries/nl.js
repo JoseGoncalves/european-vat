@@ -2,8 +2,9 @@ import { digitArray } from '../digits.js';
 
 // Netherlands: NL + 9 digits + B + 2 digits (never B00). MOD 11 on the first 9
 // digits, or — sole traders' numbers since 2020 — MOD 97 over "NL" + the number,
-// letters counting as 10-35.
+// letters counting as 10-35. Leading zeros may be left out.
 function checkNL(n) {
+	n = n.padStart(12, '0');
 	if (n.endsWith('B00')) return false;
 	const mults = [9, 8, 7, 6, 5, 4, 3, 2];
 	const total = digitArray(n.slice(0, 8)).reduce((sum, d, i) => sum + d * mults[i], 0);
@@ -13,6 +14,7 @@ function checkNL(n) {
 
 export default {
 	name: 'Netherlands',
-	regex: /^NL(\d{9}B\d{2})$/,
+	regex: /^NL(\d{7,9}B\d{2})$/,
 	check: checkNL,
+	canonical: (n) => `NL${n.padStart(12, '0')}`,
 };
