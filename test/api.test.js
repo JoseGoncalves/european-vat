@@ -62,6 +62,11 @@ describe('validateVAT', () => {
 		});
 	});
 
+	test('restores the leading 0 of a 9-digit Belgian number', () => {
+		expect(validateVAT('BE 444.503.092')).toMatchObject({ valid: true, number: '444503092', vat: 'BE0444503092' });
+		expect(validateVAT('BE0444503092').vat).toBe('BE0444503092');
+	});
+
 	test('restores the leading 0 of an 8-digit Greek number', () => {
 		expect(validateVAT('EL 94051189')).toMatchObject({ valid: true, number: '94051189', vat: 'EL094051189' });
 	});

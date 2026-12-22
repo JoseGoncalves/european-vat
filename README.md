@@ -45,7 +45,7 @@ Takes the whole number, country prefix first. Spaces and the punctuation `-` `.`
 | `vat`         | valid number only | the whole number in one spelling, to store or compare numbers by           |
 | `error`       | invalid only      | `Input is empty or not a string`, `Unknown country prefix: XX`, `Invalid format` or `Invalid checksum` |
 
-`vat` is the input without separators, except that Swiss numbers drop their `MWST`/`TVA`/`IVA`/`TPV` suffix.
+`vat` is the input without separators, in upper case, except that Belgian, Greek and Dutch numbers get back any leading zeros left out (`BE444503092` → `BE0444503092`) and Swiss numbers drop their `MWST`/`TVA`/`IVA`/`TPV` suffix.
 
 ### `validateVATNumber(country, number)`
 

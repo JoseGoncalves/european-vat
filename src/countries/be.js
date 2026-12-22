@@ -9,4 +9,5 @@ export default {
 	name: 'Belgium',
 	regex: /^BE([01]?\d{9})$/,
 	check: checkBE,
+	canonical: (n) => `BE${n.padStart(10, '0')}`,
 };
