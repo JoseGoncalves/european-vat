@@ -1,5 +1,10 @@
 # european-vat
 
+[![NPM Version](https://img.shields.io/npm/v/european-vat)](https://www.npmjs.com/package/european-vat)
+[![Minified size](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fdeno.bundlejs.com%2F%3Fq%3Deuropean-vat&query=%24.size.uncompressedSize&label=minified%20size&color=blue&cacheSeconds=21600)](https://bundlejs.com/?bundle&q=european-vat)
+[![NPM Downloads](https://img.shields.io/npm/dm/european-vat?cacheSeconds=21600)](https://npm-stat.com/charts.html?package=european-vat)
+[![TypeScript](https://img.shields.io/badge/TypeScript-Ready-blue?logo=typescript)](https://www.typescriptlang.org/)
+
 Format and check-digit validation of VAT identification numbers for the 27 EU member states, the United Kingdom and Switzerland. It runs in Node.js and the browser, and makes no network calls.
 
 It checks that a number **can** exist: right length and characters for its country, and a correct check digit. Whether a business actually holds it is a question for the tax authorities: [VIES](https://ec.europa.eu/taxation_customs/vies/) for EU numbers, HMRC for UK ones and the [UID register](https://www.uid.admin.ch/) for Swiss ones.
