@@ -1,13 +1,17 @@
 import { digitArray } from '../digits.js';
 
+// Juridical entities (CIF): letter + 7 digits + check digit or letter
+const CIF = /^[ABCDEFGHJNPQRSUVW]\d{7}[A-J\d]$/;
+// The check letters of 0-9
+const CIF_LETTERS = 'JABCDEFGHI';
+
 // Spain: ES — complex, multiple entity types
 function checkES(n) {
 	const controlLetters = 'TRWAGMYFPDXBNJZSQVHLCKE';
 	const first = n[0];
 	const last = n[n.length - 1];
 
-	// Juridical entities (CIF): letter + 7 digits + check digit or letter
-	if (/^[ABCDEFGHJNPQRSUVW]\d{7}[A-J\d]$/.test(n)) {
+	if (CIF.test(n)) {
 		return checkESCIF(n);
 	}
 	// Physical persons (NIF): 8 digits + check letter
@@ -29,7 +33,6 @@ function checkES(n) {
 
 function checkESCIF(n) {
 	// n = type letter (1) + 7 digits + check char (1) = 9 chars total
-	const letters = 'JABCDEFGHI';
 	const control = 'ABCDEFGHJNPQRSUVW';
 	let sum = 0;
 	// Iterate over the 7 middle digits (positions 1..7)
@@ -45,7 +48,7 @@ function checkESCIF(n) {
 		}
 	});
 	const check = (10 - (sum % 10)) % 10;
-	const checkLetter = letters[check];
+	const checkLetter = CIF_LETTERS[check];
 	const last = n[n.length - 1];
 	if (control.includes(n[0])) {
 		return last === checkLetter || last === String(check);
@@ -53,8 +56,19 @@ function checkESCIF(n) {
 	return last === String(check);
 }
 
+// A CIF's check character is accepted as a digit or a letter, and written as the
+// Agencia Tributaria assigns it: a letter for foreign (N, W), local (P) and public
+// or religious (Q, R, S) entities, a digit for the others.
+function canonicalES(n) {
+	if (!CIF.test(n)) return `ES${n}`;
+	const last = n[8];
+	const value = CIF_LETTERS.includes(last) ? CIF_LETTERS.indexOf(last) : Number(last);
+	return `ES${n.slice(0, 8)}${/^[NPQRSW]/.test(n) ? CIF_LETTERS[value] : value}`;
+}
+
 export default {
 	name: 'Spain',
 	regex: /^ES([A-Z]\d{7}[A-Z\d]|[A-Z\d]\d{7}[A-Z])$/,
 	check: checkES,
+	canonical: canonicalES,
 };

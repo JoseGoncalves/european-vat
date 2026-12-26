@@ -89,6 +89,27 @@ describe('validateVAT', () => {
 		expect(validateVAT('NL4495445B01')).toMatchObject({ valid: true, number: '4495445B01', vat: 'NL004495445B01' });
 	});
 
+	test.each([...'ABCDEFGHJUV'])('writes the check character of a Spanish %s number as a digit', (type) => {
+		for (const number of [`${type}28015865`, `${type}2801586E`]) {
+			expect(validateVAT(`ES${number}`)).toMatchObject({ valid: true, number, vat: `ES${type}28015865` });
+		}
+	});
+
+	test.each([...'NPQRSW'])('writes the check character of a Spanish %s number as a letter', (type) => {
+		for (const number of [`${type}08019002`, `${type}0801900B`]) {
+			expect(validateVAT(`ES${number}`)).toMatchObject({ valid: true, number, vat: `ES${type}0801900B` });
+		}
+	});
+
+	test('writes a Spanish check of 0 as 0 or J', () => {
+		expect(validateVAT('ESA1000004J').vat).toBe('ESA10000040');
+		expect(validateVAT('ESP10000040').vat).toBe('ESP1000004J');
+	});
+
+	test.each(['ES12345678Z', 'ESX1234567L', 'ESK1234567L'])('keeps the personal Spanish number %s', (vat) => {
+		expect(validateVAT(vat)).toMatchObject({ valid: true, vat });
+	});
+
 	test('keeps the U of an Austrian number', () => {
 		expect(validateVAT('ATU14243102')).toMatchObject({ valid: true, number: '14243102', vat: 'ATU14243102' });
 	});

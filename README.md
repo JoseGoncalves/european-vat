@@ -50,7 +50,11 @@ Takes the whole number, country prefix first. Spaces and the punctuation `-` `.`
 | `vat`         | valid number only | the whole number in one spelling, to store or compare numbers by           |
 | `error`       | invalid only      | `Input is empty or not a string`, `Unknown country prefix: XX`, `Invalid format` or `Invalid checksum` |
 
-`vat` is the input without separators, in upper case, except that Belgian, Greek and Dutch numbers get back any leading zeros left out (`BE444503092` → `BE0444503092`) and Swiss numbers drop their `MWST`/`TVA`/`IVA`/`TPV` suffix.
+`vat` is the input in upper case and without separators. Where a country's numbers can be written in more than one way, it is always the same one:
+
+- **Belgium, Greece, the Netherlands:** leading zeros left out are put back: `BE444503092` → `BE0444503092`.
+- **Spain:** the last character of a company number can be written as a digit or as a letter (`0` = `J`, `1` = `A`, … `9` = `I`). `vat` has the letter if the number starts with N, P, Q, R, S or W, and the digit otherwise: `ESP08019002` → `ESP0801900B`, `ESA2801586E` → `ESA28015865`. Personal numbers don't change.
+- **Switzerland:** the `MWST`, `TVA`, `IVA` or `TPV` suffix is dropped: `CHE105969179 TVA` → `CHE105969179`.
 
 ### `validateVATNumber(country, number)`
 
