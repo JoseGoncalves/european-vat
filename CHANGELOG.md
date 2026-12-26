@@ -1,3 +1,16 @@
+## [2.0.0](https://github.com/JoseGoncalves/european-vat/compare/v1.0.0...v2.0.0) (2026-12-26)
+
+### ⚠ BREAKING CHANGES
+
+* the vat of a Spanish company number now ends in a letter
+  for types N, P, Q, R, S and W, and in a digit for the others, so
+  ESP08019002 gives ESP0801900B. Validate again any Spanish company numbers
+  you have stored, and store the new vat.
+
+### Breaking Changes
+
+* give Spanish company numbers one spelling in vat ([e87f02c](https://github.com/JoseGoncalves/european-vat/commit/e87f02c2363d17b981bf0412f24d3b073548c970))
+
 ## [1.0.0](https://github.com/JoseGoncalves/european-vat/compare/v0.1.0...v1.0.0) (2026-12-22)
 
 ### ⚠ BREAKING CHANGES
