@@ -21,10 +21,23 @@ function lists(doctest) {
 	}));
 }
 
+// Retries what may be a passing outage (network errors, 429 and 5xx), so that a
+// failed run means a number to look into; any other status fails at once.
 async function fetchText(name) {
-	const res = await fetch(BASE + name);
-	if (!res.ok) throw new Error(`${name}: HTTP ${res.status}`);
-	return res.text();
+	for (let retries = 3, delay = 2000; ; retries--, delay *= 3) {
+		let failure;
+		try {
+			const res = await fetch(BASE + name, { signal: AbortSignal.timeout(30000) });
+			if (res.ok) return await res.text();
+			failure = new Error(`${name}: HTTP ${res.status}`);
+			failure.permanent = res.status !== 429 && res.status < 500;
+		} catch (error) {
+			failure = new Error(`${name}: ${error.message}`, { cause: error });
+		}
+		if (failure.permanent || retries === 0) throw failure;
+		console.warn(`${failure.message}, retrying in ${delay / 1000} s`);
+		await new Promise((resolve) => setTimeout(resolve, delay));
+	}
 }
 
 const valid = [];
