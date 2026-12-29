@@ -63,7 +63,13 @@ export function validateVATNumber(country, number) {
 	if (!isNonEmptyStringAndNotWhitespace(country) || !isNonEmptyStringAndNotWhitespace(number)) {
 		return { valid: false, error: 'Input is empty or not a string' };
 	}
-	return validateVAT(vatPrefix(country.trim()) + number);
+
+	const prefix = vatPrefix(country.trim());
+	// CHE is the only prefix taken that is longer than its key in COUNTRIES
+	if (prefix !== 'CHE' && !Object.hasOwn(COUNTRIES, prefix)) {
+		return { valid: false, error: `Unknown country prefix: ${prefix}` };
+	}
+	return validateVAT(prefix + number);
 }
 
 // The prefix a VAT number is written with, where it differs from the ISO code

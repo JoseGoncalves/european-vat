@@ -136,6 +136,22 @@ describe('validateVATNumber', () => {
 		expect(validateVATNumber(code, rest)).toMatchObject({ valid: true, vat });
 	});
 
+	test('refuses an Austrian number without its U, as VIES does', () => {
+		expect(validateVATNumber('AT', '14243102')).toMatchObject({ valid: false, error: 'Invalid format' });
+	});
+
+	test.each([
+		['ATU', '14243102', 'ATU'],
+		['P', 'T505002892', 'P'],
+		['pt5', '05002892', 'PT5'],
+		['XX', '123', 'XX'],
+	])('refuses the unknown country %j', (country, number, prefix) => {
+		expect(validateVATNumber(country, number)).toEqual({
+			valid: false,
+			error: `Unknown country prefix: ${prefix}`,
+		});
+	});
+
 	test.each([
 		['PT', undefined],
 		['PT', null],
