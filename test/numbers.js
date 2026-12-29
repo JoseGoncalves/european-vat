@@ -3,7 +3,8 @@
 // (https://github.com/arthurdejong/python-stdnum/tree/master/tests), a few
 // invalid ones are a valid number with a digit changed. Kinds that identify a
 // private person (birth-date numbers, personal tax ids) are made up instead:
-// they pass or fail the checksum, but are no one's.
+// they pass or fail the checksum, but are no one's. `malformed`, where a country has
+// them, have a part that is never issued, whatever their check digits.
 export default {
 	AT: { valid: ['ATU14243102', 'ATU54299806', 'ATU65020906'], invalid: ['ATU14343102'] },
 	BE: { valid: ['BE0202239951', 'BE0441928931', 'BE444503092'], invalid: ['BE0406139583'] },
@@ -34,7 +35,8 @@ export default {
 	},
 	CY: {
 		valid: ['CY10246672X', 'CY10285193Z', 'CY10189098G', 'CY66302441V'],
-		invalid: ['CY10246672F', 'CY12404017B'],
+		invalid: ['CY10246672F'],
+		malformed: ['CY12404017B'],
 	},
 	CZ: {
 		valid: [
@@ -55,17 +57,8 @@ export default {
 			'CZ8071010013',
 			'CZ600000008',
 		],
-		invalid: [
-			'CZ25557481',
-			// Right check digit, but starting with 9
-			'CZ90000005',
-			'CZ540101000',
-			'CZ531301000',
-			'CZ8001010000',
-			'CZ8013010071',
-			'CZ5302300091',
-			'CZ600000000',
-		],
+		invalid: ['CZ25557481', 'CZ8001010000', 'CZ600000000'],
+		malformed: ['CZ90000005', 'CZ540101000', 'CZ531301000', 'CZ8013010071', 'CZ5302300091'],
 	},
 	DE: { valid: ['DE113866163', 'DE168347747', 'DE811125440', 'DE100000008'], invalid: ['DE125014855'] },
 	DK: { valid: ['DK10503280', 'DK26097789', 'DK20045272'], invalid: ['DK11965658'] },
@@ -82,8 +75,8 @@ export default {
 			'ESZ1234567R',
 			'ESK1234567L',
 		],
-		// The last has the right check digit, but I is not a type of entity
-		invalid: ['ESA48951310', 'ES12345678A', 'ESX1234567A', 'ESY1234567L', 'ESK1234567A', 'ESI12345674'],
+		invalid: ['ESA48951310', 'ES12345678A', 'ESX1234567A', 'ESY1234567L', 'ESK1234567A'],
+		malformed: ['ESI12345674'],
 	},
 	FI: { valid: ['FI02459042', 'FI20194885', 'FI22291259'], invalid: ['FI12459042'] },
 	FR: {
@@ -93,15 +86,16 @@ export default {
 	GB: {
 		// Government departments are GD000-GD499, health authorities HA500-HA999
 		valid: ['GB002425728', 'GB521676352', 'GB829959459', 'GB002425728001', 'GBGD499', 'GBHA500'],
-		invalid: ['GB102425728', 'GB102425728001', 'GBGD500', 'GBHA499'],
+		invalid: ['GB102425728', 'GB102425728001'],
+		malformed: ['GBGD500', 'GBHA499'],
 	},
 	HR: { valid: ['HR33392005961', 'HR81793146560'], invalid: ['HR33392005962'] },
 	HU: { valid: ['HU12509403', 'HU12840937', 'HU10402434'], invalid: ['HU22509403'] },
 	IE: { valid: ['IE1234567T', 'IE1234567FA', 'IE1A23456W'], invalid: ['IE1234567A', 'IE1234567AA', 'IE1A23456A'] },
 	IT: {
 		valid: ['IT01404480202', 'IT01687870137', 'IT05460820961'],
-		// The last has the right check digit, but no company number
-		invalid: ['IT11404480202', 'IT12420705597', 'IT34776898628', 'IT00000000018'],
+		invalid: ['IT11404480202'],
+		malformed: ['IT12420705597', 'IT34776898628', 'IT00000000018'],
 	},
 	LT: {
 		valid: [
@@ -115,18 +109,20 @@ export default {
 			'LT100000000716',
 			'LT100000006810',
 		],
-		invalid: ['LT219511515', 'LT100001410', 'LT100000000010', 'LT100000000710', 'LT904601726', 'LT100000000001'],
+		invalid: ['LT219511515', 'LT100001410', 'LT100000000010', 'LT100000000710'],
+		malformed: ['LT904601726', 'LT100000000001'],
 	},
 	LU: { valid: ['LU10059929', 'LU15027442', 'LU21989666'], invalid: ['LU20059929'] },
 	LV: {
 		valid: ['LV40003521600', 'LV40003777428', 'LV44103040262', 'LV01018010000', 'LV32000000008'],
-		// The last has the right check digit, but 30 February as its date
-		invalid: ['LV40003189715', 'LV01018010001', 'LV32000000000', 'LV30028010006'],
+		invalid: ['LV40003189715', 'LV01018010001', 'LV32000000000'],
+		malformed: ['LV30028010006'],
 	},
 	MT: { valid: ['MT10396417', 'MT16134207', 'MT19661023'], invalid: ['MT20396417'] },
 	NL: {
 		valid: ['NL001241643B01', 'NL001162938B28', 'NL007394913B01', 'NL4495445B01', 'NL68357370B01'],
 		invalid: ['NL101241643B01'],
+		malformed: ['NL009122746B00'],
 	},
 	PL: { valid: ['PL5211355116', 'PL7010098470', 'PL7881154591'], invalid: ['PL6211355116'] },
 	PT: { valid: ['PT500019720', 'PT502971142', 'PT507859146'], invalid: ['PT600019720'] },
@@ -143,6 +139,7 @@ export default {
 	XI: {
 		// The forms of a GB number
 		valid: ['XI432525179', 'XI002425728', 'XI432525179001', 'XIGD499', 'XIHA500'],
-		invalid: ['XI532525179', 'XI532525179001', 'XIGD500', 'XIHA499'],
+		invalid: ['XI532525179', 'XI532525179001'],
+		malformed: ['XIGD500', 'XIHA499'],
 	},
 };

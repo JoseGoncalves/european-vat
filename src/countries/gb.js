@@ -4,8 +4,7 @@ import { digitArray } from '../digits.js';
 // checked), or GD/HA + 3 digits (government departments / health authorities).
 // MOD 97, or MOD 9755 for numbers issued from 2010 (first 3 digits ≥ 100).
 export function checkGB(n) {
-	if (n.startsWith('GD')) return parseInt(n.slice(2), 10) < 500;
-	if (n.startsWith('HA')) return parseInt(n.slice(2), 10) >= 500;
+	if (/^(GD|HA)/.test(n)) return true; // no check digits
 	const mults = [8, 7, 6, 5, 4, 3, 2];
 	let total = parseInt(n.slice(7, 9), 10);
 	digitArray(n.slice(0, 7)).forEach((d, i) => {
@@ -18,6 +17,6 @@ export function checkGB(n) {
 
 export default {
 	name: 'United Kingdom',
-	regex: /^GB(\d{9}|\d{12}|GD\d{3}|HA\d{3})$/,
+	regex: /^GB(\d{9}|\d{12}|GD[0-4]\d{2}|HA[5-9]\d{2})$/,
 	check: checkGB,
 };

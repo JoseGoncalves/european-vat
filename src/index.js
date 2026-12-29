@@ -36,7 +36,7 @@ export function validateVAT(vat) {
 
 	const number = match[1];
 	// All zeros passes most checksums, but no country issues it
-	if (/^0+$/.test(number)) {
+	if (/^0+$/.test(number) || country.isWellFormed?.(number) === false) {
 		return { valid: false, country: prefix, countryName: country.name, number, error: 'Invalid format' };
 	}
 	if (!country.check(number)) {

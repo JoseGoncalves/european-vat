@@ -10,8 +10,6 @@ function checkCZ(n) {
 }
 
 function checkLegalEntity(n) {
-	// Never starting with 9
-	if (n[0] === '9') return false;
 	const mults = [8, 7, 6, 5, 4, 3, 2];
 	const d = digitArray(n);
 	let total = 0;
@@ -30,10 +28,16 @@ function checkSpecialCase(n) {
 	return (((8 - ((10 - (total % 11)) % 11)) % 10) + 10) % 10 === Number(n[8]);
 }
 
-// Birth numbers: YYMMDD + 3 digits for those born before 1954, which have no
-// check digit, or + 4 digits since. The month has 50 added for women, and 20
-// more when a day's numbers run out (since 2004).
-function checkBirthNumber(n) {
+function isWellFormedCZ(n) {
+	// Never starting with 9
+	if (n.length === 8) return n[0] !== '9';
+	return (n.length === 9 && n[0] === '6') || hasBirthDate(n);
+}
+
+// Birth numbers: YYMMDD + 3 digits for those born before 1954, or + 4 digits
+// since. The month has 50 added for women, and 20 more when a day's numbers run
+// out (since 2004).
+function hasBirthDate(n) {
 	const old = n.length === 9;
 	let year = 1900 + Number(n.slice(0, 2));
 	let month = Number(n.slice(2, 4));
@@ -45,14 +49,18 @@ function checkBirthNumber(n) {
 
 	if (month > 50) month -= 50;
 	if (!old && month > 20) month -= 20;
-	if (!isDate(year, month, day)) return false;
+	return isDate(year, month, day);
+}
 
-	// MOD 11, a remainder of 10 giving 0 (in some older numbers)
-	return old || (Number(n.slice(0, 9)) % 11) % 10 === Number(n[9]);
+// MOD 11, a remainder of 10 giving 0 (in some older numbers). Those with 9 digits
+// have no check digit.
+function checkBirthNumber(n) {
+	return n.length === 9 || (Number(n.slice(0, 9)) % 11) % 10 === Number(n[9]);
 }
 
 export default {
 	name: 'Czech Republic',
 	regex: /^CZ(\d{8,10})$/,
+	isWellFormed: isWellFormedCZ,
 	check: checkCZ,
 };

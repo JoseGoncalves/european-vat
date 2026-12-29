@@ -3,7 +3,7 @@ import { supportedCountries, validateVAT } from '../src/index.js';
 import numbers from './numbers.js';
 
 describe.each(supportedCountries())('$code ($name)', ({ code, name }) => {
-	const { valid = [], invalid = [] } = numbers[code] ?? {};
+	const { valid = [], invalid = [], malformed = [] } = numbers[code] ?? {};
 
 	test('has test numbers', () => {
 		expect(valid.length).toBeGreaterThan(0);
@@ -17,4 +17,10 @@ describe.each(supportedCountries())('$code ($name)', ({ code, name }) => {
 	test.each(invalid)('rejects %s', (vat) => {
 		expect(validateVAT(vat)).toMatchObject({ valid: false, country: code, error: 'Invalid checksum' });
 	});
+
+	if (malformed.length) {
+		test.each(malformed)('rejects the format of %s', (vat) => {
+			expect(validateVAT(vat)).toMatchObject({ valid: false, country: code, error: 'Invalid format' });
+		});
+	}
 });

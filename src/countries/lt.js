@@ -2,7 +2,6 @@ import { digitArray } from '../digits.js';
 
 // Lithuania: LT + 9 or 12 digits, the last but one always 1
 function checkLT(n) {
-	if (n.at(-2) !== '1') return false;
 	if (n.length === 9) {
 		// Legal entities
 		const mults1 = [1, 2, 3, 4, 5, 6, 7, 8, 0];
@@ -46,6 +45,6 @@ function checkLT(n) {
 
 export default {
 	name: 'Lithuania',
-	regex: /^LT(\d{9}|\d{12})$/,
+	regex: /^LT(\d{7}1\d|\d{10}1\d)$/,
 	check: checkLT,
 };

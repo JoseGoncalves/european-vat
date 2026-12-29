@@ -68,7 +68,7 @@ function canonicalES(n) {
 
 export default {
 	name: 'Spain',
-	regex: /^ES([A-Z]\d{7}[A-Z\d]|[A-Z\d]\d{7}[A-Z])$/,
+	regex: /^ES([ABCDEFGHJNPQRSUVW]\d{7}[A-J\d]|[KLMXYZ\d]\d{7}[A-Z])$/,
 	check: checkES,
 	canonical: canonicalES,
 };
