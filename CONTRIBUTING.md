@@ -17,6 +17,7 @@ Each country is one module in `src/countries/`, with its name, its format (a reg
 ```sh
 npm install
 npm test               # the test suite
+npm run test:coverage  # the test suite, with a coverage report
 npm run test:stdnum    # agreement with python-stdnum's current test numbers
 npm run lint
 npm run format

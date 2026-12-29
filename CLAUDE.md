@@ -12,6 +12,7 @@ Apps store the returned `vat` string as an identifier and match records on it, s
 
 ```bash
 npm test               # Vitest
+npm run test:coverage  # Vitest with a coverage report
 npm run test:stdnum    # downloads python-stdnum's test numbers and compares
 npm run lint
 npm run format         # Prettier; format:check in CI
