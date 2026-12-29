@@ -1,6 +1,6 @@
 {
 	"name": "european-vat",
-	"version": "3.0.0",
+	"version": "3.1.0",
 	"description": "Format and check-digit validation of VAT numbers for the 27 EU member states, the United Kingdom and Switzerland",
 	"author": "José Miguel Gonçalves <jose.goncalves@inov.pt>",
 	"homepage": "https://github.com/JoseGoncalves/european-vat",

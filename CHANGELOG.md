@@ -1,3 +1,16 @@
+## [3.1.0](https://github.com/JoseGoncalves/european-vat/compare/v3.0.0...v3.1.0) (2026-12-29)
+
+### Features
+
+* report numbers with a part never issued as an invalid format ([1c4b876](https://github.com/JoseGoncalves/european-vat/commit/1c4b8769ee67e236ff61ea9c14e9ccd08c9e97de))
+
+### Bug Fixes
+
+* accept all Latvian personal codes without a birth date ([cef20de](https://github.com/JoseGoncalves/european-vat/commit/cef20dedbe3bd31981f5a8fc4e42aa859c930a11))
+* accept Irish numbers with any second letter from A to I ([8276aef](https://github.com/JoseGoncalves/european-vat/commit/8276aefcb285ad72e8919cc45227eea3418f344f))
+* reject Portuguese numbers starting with 45 or 71 ([16bc8d2](https://github.com/JoseGoncalves/european-vat/commit/16bc8d2b4e5e752de835b2632c0b625af5cc0794))
+* reject Swedish personal numbers with an impossible birth date ([f6718c6](https://github.com/JoseGoncalves/european-vat/commit/f6718c6315c3e9e8897d68ed2d4a0488e7a9c5d7))
+
 ## [3.0.0](https://github.com/JoseGoncalves/european-vat/compare/v2.0.0...v3.0.0) (2026-12-29)
 
 ### ⚠ BREAKING CHANGES
