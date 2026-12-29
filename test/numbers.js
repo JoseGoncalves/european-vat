@@ -92,8 +92,8 @@ export default {
 	},
 	GB: {
 		// Government departments are GD000-GD499, health authorities HA500-HA999
-		valid: ['GB002425728', 'GB521676352', 'GB829959459', 'GBGD499', 'GBHA500'],
-		invalid: ['GB102425728', 'GBGD500', 'GBHA499'],
+		valid: ['GB002425728', 'GB521676352', 'GB829959459', 'GB002425728001', 'GBGD499', 'GBHA500'],
+		invalid: ['GB102425728', 'GB102425728001', 'GBGD500', 'GBHA499'],
 	},
 	HR: { valid: ['HR33392005961', 'HR81793146560'], invalid: ['HR33392005962'] },
 	HU: { valid: ['HU12509403', 'HU12840937', 'HU10402434'], invalid: ['HU22509403'] },
@@ -140,5 +140,9 @@ export default {
 		valid: ['SK2022749619', 'SK2020257679', 'SK2021853504', 'SK1020000003'],
 		invalid: ['SK3022749619', 'SK1020000000'],
 	},
-	XI: { valid: ['XI432525179'], invalid: ['XI532525179'] },
+	XI: {
+		// The forms of a GB number
+		valid: ['XI432525179', 'XI002425728', 'XI432525179001', 'XIGD499', 'XIHA500'],
+		invalid: ['XI532525179', 'XI532525179001', 'XIGD500', 'XIHA499'],
+	},
 };
