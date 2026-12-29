@@ -12,11 +12,7 @@ updates:
     commit-message:
       prefix: 'chore'
     ignore:
-      - dependency-name: '@sindresorhus/is'
-        update-types: ['version-update:semver-major']
-      - dependency-name: 'eslint'
-        update-types: ['version-update:semver-major']
-      - dependency-name: '@eslint/*'
+      - dependency-name: '*'
         update-types: ['version-update:semver-major']
     groups:
       lint:
@@ -36,3 +32,6 @@ updates:
       interval: 'weekly'
     commit-message:
       prefix: 'chore'
+    ignore:
+      - dependency-name: '*'
+        update-types: ['version-update:semver-major']
