@@ -62,7 +62,7 @@ describe('validateVAT', () => {
 	test.each([
 		['CHE10596917', '10596917'],
 		['CH105969179', '105969179'],
-		['ATU1424310', '1424310'],
+		['ATU1424310', 'U1424310'],
 		['AT14243102', '14243102'],
 	])('leaves the prefix out of the number of the invalid %s', (vat, number) => {
 		expect(validateVAT(vat)).toMatchObject({ valid: false, number, error: 'Invalid format' });
@@ -110,8 +110,8 @@ describe('validateVAT', () => {
 		expect(validateVAT(vat)).toMatchObject({ valid: true, vat });
 	});
 
-	test('keeps the U of an Austrian number', () => {
-		expect(validateVAT('ATU14243102')).toMatchObject({ valid: true, number: '14243102', vat: 'ATU14243102' });
+	test('gives the U of an Austrian number as part of it', () => {
+		expect(validateVAT('ATU14243102')).toMatchObject({ valid: true, number: 'U14243102', vat: 'ATU14243102' });
 	});
 });
 
@@ -130,10 +130,11 @@ describe('validateVATNumber', () => {
 		expect(validateVATNumber(country, number)).toMatchObject({ valid: true, vat });
 	});
 
-	test.each(supportedCountries())('takes $code as supportedCountries gives it', ({ code }) => {
-		const { number, vat } = validateVAT(numbers[code].valid[0]);
-		const rest = code === 'AT' ? `U${number}` : number;
-		expect(validateVATNumber(code, rest)).toMatchObject({ valid: true, vat });
+	test.each(supportedCountries())('takes the country and number validateVAT returns for $code', ({ code }) => {
+		for (const input of numbers[code].valid) {
+			const { country, number, vat } = validateVAT(input);
+			expect(validateVATNumber(country, number)).toMatchObject({ valid: true, vat });
+		}
 	});
 
 	test('refuses an Austrian number without its U, as VIES does', () => {

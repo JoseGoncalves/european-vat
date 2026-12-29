@@ -23,7 +23,7 @@ export function validateVAT(vat) {
 
 	const match = normalised.match(country.regex);
 	if (!isArray(match)) {
-		// Some numbers are written with more than the two characters: ATU, CHE
+		// Swiss numbers are written with more than the two characters: CHE
 		const written = country.prefix && normalised.startsWith(country.prefix) ? country.prefix : prefix;
 		return {
 			valid: false,

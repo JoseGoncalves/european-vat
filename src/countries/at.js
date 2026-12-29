@@ -1,9 +1,8 @@
 import { digitArray } from '../digits.js';
 
-// Austria: ATU + 8 digits — Luhn-like with mixed multipliers
+// Austria: AT + U + 8 digits, the U being part of the number — Luhn-like with mixed multipliers
 function checkAT(n) {
-	// n = 8 digits (after stripping leading 'U')
-	const d = digitArray(n);
+	const d = digitArray(n.slice(1));
 	const mults = [1, 2, 1, 2, 1, 2, 1];
 	let total = 0;
 	d.slice(0, 7).forEach((digit, i) => {
@@ -16,7 +15,6 @@ function checkAT(n) {
 
 export default {
 	name: 'Austria',
-	prefix: 'ATU',
-	regex: /^ATU(\d{8})$/,
+	regex: /^AT(U\d{8})$/,
 	check: checkAT,
 };
