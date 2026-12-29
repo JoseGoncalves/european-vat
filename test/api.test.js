@@ -182,6 +182,10 @@ describe('vatPrefix', () => {
 	])('%s → %s', (iso2, prefix) => {
 		expect(vatPrefix(iso2)).toBe(prefix);
 	});
+
+	test.each([undefined, null, 42])('returns %s, not a string, as it is', (iso2) => {
+		expect(vatPrefix(iso2)).toBe(iso2);
+	});
 });
 
 describe('supportedCountries', () => {

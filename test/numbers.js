@@ -8,10 +8,30 @@ export default {
 	AT: { valid: ['ATU14243102', 'ATU54299806', 'ATU65020906'], invalid: ['ATU14343102'] },
 	BE: { valid: ['BE0202239951', 'BE0441928931', 'BE444503092'], invalid: ['BE0406139583'] },
 	BG: {
-		valid: ['BG103873594', 'BG131202360', 'BG200182590', 'BG8001010000'],
-		invalid: ['BG131172009', 'BG8001010001', 'BG5621937531'],
+		valid: [
+			'BG103873594',
+			'BG131202360',
+			'BG200182590',
+			// Second weights, needed when the first give 10; then these giving 10 too
+			'BG100000086',
+			'BG100000550',
+			// Personal (EGN), the second with a remainder of 10
+			'BG8001010000',
+			'BG8001010040',
+			// Foreigners (PNF)
+			'BG9999000000',
+			// Others, the second with a remainder of 0
+			'BG9999000018',
+			'BG9999000050',
+		],
+		// BG9999000006 has the check digit of an EGN, but no date
+		invalid: ['BG131172009', 'BG100000080', 'BG8001010001', 'BG5621937531', 'BG9999000001', 'BG9999000006'],
 	},
-	CH: { valid: ['CHE176814975MWST', 'CHE108113335MWST', 'CHE112487804MWST'], invalid: ['CHE276814975MWST'] },
+	CH: {
+		valid: ['CHE176814975MWST', 'CHE108113335MWST', 'CHE112487804MWST'],
+		// The second has a check of 10, which is never issued
+		invalid: ['CHE276814975MWST', 'CHE100000160'],
+	},
 	CY: {
 		valid: ['CY10246672X', 'CY10285193Z', 'CY10189098G', 'CY66302441V'],
 		invalid: ['CY10246672F', 'CY12404017B'],
@@ -21,15 +41,24 @@ export default {
 			'CZ25123891',
 			'CZ61467839',
 			'CZ26780259',
+			// A check of 10, giving 0
+			'CZ10000020',
+			// Born in 1890
+			'CZ900101000',
 			'CZ530101000',
 			'CZ530101001',
 			'CZ8001010006',
 			'CZ8001010040',
 			'CZ8021010041',
+			// Women, the second with the 20 more
+			'CZ8051010000',
+			'CZ8071010013',
 			'CZ600000008',
 		],
 		invalid: [
 			'CZ25557481',
+			// Right check digit, but starting with 9
+			'CZ90000005',
 			'CZ540101000',
 			'CZ531301000',
 			'CZ8001010000',
@@ -38,32 +67,61 @@ export default {
 			'CZ600000000',
 		],
 	},
-	DE: { valid: ['DE113866163', 'DE168347747', 'DE811125440'], invalid: ['DE125014855'] },
+	DE: { valid: ['DE113866163', 'DE168347747', 'DE811125440', 'DE100000008'], invalid: ['DE125014855'] },
 	DK: { valid: ['DK10503280', 'DK26097789', 'DK20045272'], invalid: ['DK11965658'] },
 	EE: { valid: ['EE100931558', 'EE100594102', 'EE101031389'], invalid: ['EE100941558'] },
 	EL: { valid: ['EL039868210', 'EL094263543', 'EL999107669', 'EL94051189'], invalid: ['EL094013834'] },
 	ES: {
-		valid: ['ESQ0818001J', 'ESB79110482', 'ESW4003922D', 'ES12345678Z', 'ESX1234567L', 'ESK1234567L'],
-		invalid: ['ESA48951310', 'ES12345678A', 'ESX1234567A', 'ESK1234567A'],
+		valid: [
+			'ESQ0818001J',
+			'ESB79110482',
+			'ESW4003922D',
+			'ES12345678Z',
+			'ESX1234567L',
+			'ESY1234567X',
+			'ESZ1234567R',
+			'ESK1234567L',
+		],
+		// The last has the right check digit, but I is not a type of entity
+		invalid: ['ESA48951310', 'ES12345678A', 'ESX1234567A', 'ESY1234567L', 'ESK1234567A', 'ESI12345674'],
 	},
 	FI: { valid: ['FI02459042', 'FI20194885', 'FI22291259'], invalid: ['FI12459042'] },
-	FR: { valid: ['FR04409414364', 'FR63334214293', 'FR40303265045'], invalid: ['FR04409414264'] },
-	GB: { valid: ['GB002425728', 'GB521676352', 'GB829959459'], invalid: ['GB102425728'] },
+	FR: {
+		valid: ['FR04409414364', 'FR63334214293', 'FR40303265045', 'FR0A100000009'],
+		invalid: ['FR04409414264', 'FR0B100000009'],
+	},
+	GB: {
+		// Government departments are GD000-GD499, health authorities HA500-HA999
+		valid: ['GB002425728', 'GB521676352', 'GB829959459', 'GBGD499', 'GBHA500'],
+		invalid: ['GB102425728', 'GBGD500', 'GBHA499'],
+	},
 	HR: { valid: ['HR33392005961', 'HR81793146560'], invalid: ['HR33392005962'] },
 	HU: { valid: ['HU12509403', 'HU12840937', 'HU10402434'], invalid: ['HU22509403'] },
 	IE: { valid: ['IE1234567T', 'IE1234567FA', 'IE1A23456W'], invalid: ['IE1234567A', 'IE1234567AA', 'IE1A23456A'] },
 	IT: {
 		valid: ['IT01404480202', 'IT01687870137', 'IT05460820961'],
-		invalid: ['IT11404480202', 'IT12420705597', 'IT34776898628'],
+		// The last has the right check digit, but no company number
+		invalid: ['IT11404480202', 'IT12420705597', 'IT34776898628', 'IT00000000018'],
 	},
 	LT: {
-		valid: ['LT119511515', 'LT250266219', 'LT354991917', 'LT100000000013'],
-		invalid: ['LT219511515', 'LT100000000010', 'LT904601726', 'LT100000000001'],
+		valid: [
+			'LT119511515',
+			'LT250266219',
+			'LT354991917',
+			'LT100000000013',
+			// Second weights, needed when the first give 10; then these giving 10 too
+			'LT100001414',
+			'LT100000810',
+			'LT100000000716',
+			'LT100000006810',
+		],
+		invalid: ['LT219511515', 'LT100001410', 'LT100000000010', 'LT100000000710', 'LT904601726', 'LT100000000001'],
 	},
 	LU: { valid: ['LU10059929', 'LU15027442', 'LU21989666'], invalid: ['LU20059929'] },
 	LV: {
 		valid: ['LV40003521600', 'LV40003777428', 'LV44103040262', 'LV01018010000', 'LV32000000008'],
-		invalid: ['LV40003189715', 'LV01018010001', 'LV32000000000'],
+		// The last has the right check digit, but 30 February as its date
+		invalid: ['LV40003189715', 'LV01018010001', 'LV32000000000', 'LV30028010006'],
 	},
 	MT: { valid: ['MT10396417', 'MT16134207', 'MT19661023'], invalid: ['MT20396417'] },
 	NL: {
