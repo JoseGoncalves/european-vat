@@ -40,9 +40,16 @@ async function fetchText(name) {
 	}
 }
 
+// A file's lists. One without numbers has changed format: fail, as comparing nothing would pass
+async function fetchLists(name) {
+	const found = lists(await fetchText(name));
+	if (!found.some(({ numbers }) => numbers.length)) throw new Error(`${name}: no test numbers found`);
+	return found;
+}
+
 const valid = [];
 const invalid = [];
-for (const { test, numbers } of lists(await fetchText('test_eu_vat.doctest'))) {
+for (const { test, numbers } of await fetchLists('test_eu_vat.doctest')) {
 	// Lists tested with `not vat.is_valid(x)` or `not caught(x, …)` hold numbers expected to fail
 	(/not vat\.is_valid/.test(test) ? valid : invalid).push(...numbers);
 }
@@ -50,7 +57,7 @@ for (const [file, prefix] of [
 	['test_gb_vat.doctest', 'GB'],
 	['test_ch_vat.doctest', ''],
 ]) {
-	for (const { numbers } of lists(await fetchText(file))) {
+	for (const { numbers } of await fetchLists(file)) {
 		valid.push(...numbers.map((n) => (/^[A-Z]/i.test(n) ? n : prefix + n)));
 	}
 }
