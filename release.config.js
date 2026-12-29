@@ -3,6 +3,7 @@ export default {
 		[
 			'@semantic-release/commit-analyzer',
 			{
+				preset: 'conventionalCommits',
 				releaseRules: [
 					{ type: 'breaking', release: 'major' },
 					{ type: 'refactor', release: 'patch' },
