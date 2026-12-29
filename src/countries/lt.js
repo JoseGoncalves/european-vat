@@ -1,9 +1,11 @@
 import { digitArray } from '../digits.js';
 
-// Lithuania: LT + 9 or 12 digits, the last but one always 1
+// Lithuania: LT + 9 digits (entities registered before 14 March 2004) or 12 (all
+// others, companies and individuals), the last but one always 1:
+// https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.230814/ (points 37 and 38)
 function checkLT(n) {
 	if (n.length === 9) {
-		// Legal entities
+		// Registered before 14 March 2004
 		const mults1 = [1, 2, 3, 4, 5, 6, 7, 8, 0];
 		const mults2 = [3, 4, 5, 6, 7, 8, 9, 1, 0];
 		const d = digitArray(n);
@@ -22,7 +24,7 @@ function checkLT(n) {
 		return check === d[8];
 	}
 	if (n.length === 12) {
-		// Temporarily registered
+		// All others
 		const mults1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 2];
 		const mults2 = [3, 4, 5, 6, 7, 8, 9, 1, 2, 3, 4];
 		const d = digitArray(n);

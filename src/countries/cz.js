@@ -3,6 +3,10 @@ import { digitArray } from '../digits.js';
 
 // Czech Republic: CZ + 8-10 digits — legal entities (8), special cases (9,
 // starting with 6) and individuals' birth numbers (9 or 10)
+// An individual's number is their birth number, or a 9-digit one of the tax office's
+// (vlastní číslo plátce), which they can ask for since 2021:
+// - https://adisspr.mfcr.cz/adis/jepo/schema/dphkh1_epo2.xsd
+// - https://financnisprava.gov.cz/assets/cs/prilohy/d-placeni-dani/Jak-spravne-zaplatit-dan-v-roce-2022.pdf
 function checkCZ(n) {
 	if (n.length === 8) return checkLegalEntity(n);
 	if (n.length === 9 && n[0] === '6') return checkSpecialCase(n);

@@ -9,6 +9,19 @@ Format and check-digit validation of VAT identification numbers for the 27 EU me
 
 It checks that a number **can** exist: right length and characters for its country, and a correct check digit. Whether a business actually holds it is a question for the tax authorities: [VIES](https://ec.europa.eu/taxation_customs/vies/) for EU numbers, HMRC for UK ones and the [UID register](https://www.uid.admin.ch/) for Swiss ones.
 
+### What counts as a VAT number
+
+| Number | Example | Result |
+| --- | --- | --- |
+| Company's VAT number | `PT502011378` | valid |
+| Sole trader's VAT number | `NL100000000B23` | valid |
+| Personal identifier also used as a VAT number | `ES12345678Z` (Spanish DNI) | valid |
+| Personal identifier not used as a VAT number | `PL80010100000` (Polish PESEL) | `Invalid format` |
+| Right check digits, but not in the VAT format | `SE801301000701` (birth date in month 13) | `Invalid format` |
+| Right format, but wrong check digits | `PT505002893` | `Invalid checksum` |
+
+A valid result doesn't mean that the holder is registered for VAT: where a personal identifier is also the VAT number, everyone has one, registered or not.
+
 ## Install
 
 ```sh

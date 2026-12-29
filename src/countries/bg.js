@@ -1,7 +1,11 @@
 import { isDate } from '../dates.js';
 import { digitArray } from '../digits.js';
 
-// Bulgaria: BG + 9 or 10 digits — three different checksum schemes
+// Bulgaria: BG + 9 or 10 digits — three different checksum schemes.
+// Since 2024 individuals' VAT numbers are made from a service number of the National
+// Revenue Agency, no longer from their EGN or foreigner's number (PNF). Those are still
+// accepted, as no official check digit rule was found for the service numbers:
+// https://nra.bg/wps/portal/nra/actualno/NAP-promenia-slujebno-DDS-nomer-naFL
 function checkBG(n) {
 	if (n.length === 9) {
 		// Legal entities
