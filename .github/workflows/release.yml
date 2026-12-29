@@ -27,8 +27,8 @@ jobs:
         with:
           node-version: 26
 
-      # Trusted publishing (OIDC) requires npm >= 11.5.1
-      - run: npm install -g npm@latest
+      # Trusted publishing (OIDC) requires npm >= 11.5.1. Bump the major by hand.
+      - run: npm install -g npm@12
 
       - run: npm ci
 
