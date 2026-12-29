@@ -59,6 +59,10 @@ describe('validateVAT', () => {
 		expect(validateVAT(vat)).toMatchObject({ valid: false, error: 'Invalid format' });
 	});
 
+	test('rejects a Slovak number whose third digit is 6, which is never issued', () => {
+		expect(validateVAT('SK2065856166')).toMatchObject({ valid: false, error: 'Invalid format' });
+	});
+
 	test.each([
 		['CHE10596917', '10596917'],
 		['CH105969179', '105969179'],
