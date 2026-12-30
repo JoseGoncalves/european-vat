@@ -1,3 +1,14 @@
+## [3.1.1](https://github.com/JoseGoncalves/european-vat/compare/v3.1.0...v3.1.1) (2026-12-30)
+
+### Bug Fixes
+
+* reject UK branch numbers ending in 000 ([ad9c725](https://github.com/JoseGoncalves/european-vat/commit/ad9c7251f7812031cd074191b4191010199c6c65))
+* reject UK branch numbers made of zeros ([8cf366e](https://github.com/JoseGoncalves/european-vat/commit/8cf366e338de02745dffe3f024684c3b3899362f))
+
+### Internal
+
+* remove unreachable code from the checksums ([fc046a2](https://github.com/JoseGoncalves/european-vat/commit/fc046a23faf823314ed29d0c1f66b9bcfdf75be6))
+
 ## [3.1.0](https://github.com/JoseGoncalves/european-vat/compare/v3.0.0...v3.1.0) (2026-12-29)
 
 ### Features
