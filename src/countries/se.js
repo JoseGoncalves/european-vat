@@ -1,7 +1,8 @@
 import { isDate } from '../dates.js';
 import { digitArray } from '../digits.js';
 
-// Sweden: SE + 10 digits + "01" — Luhn on 10 digits
+// Sweden: SE + 10 digits + "01" — Luhn on 10 digits. The last two are always 01:
+// https://www.skatteverket.se/skatter/mervardesskattmoms/momsregistreringsnummer.4.18e1b10334ebe8bc80002649.html
 function checkSE(n) {
 	// n is full 12 chars ending in "01"
 	let total = 0;
