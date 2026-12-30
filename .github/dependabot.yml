@@ -23,6 +23,7 @@ updates:
       test:
         patterns:
           - 'vitest'
+          - '@vitest/*'
       format:
         patterns:
           - 'prettier'
