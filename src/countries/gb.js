@@ -15,11 +15,16 @@ export function checkGB(n) {
 	return remainder === 0;
 }
 
+// The first 9 digits are above 000000000, and a branch trader's last 3 above 000 (p. 8):
+// https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf
+function isWellFormedGB(n) {
+	if (n.startsWith('000000000')) return false;
+	return n.length !== 12 || !n.endsWith('000');
+}
+
 export default {
 	name: 'United Kingdom',
 	regex: /^GB(\d{9}|\d{12}|GD[0-4]\d{2}|HA[5-9]\d{2})$/,
-	// The first 9 digits are above 000000000, whatever the branch (p. 8):
-	// https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf
-	isWellFormed: (n) => !n.startsWith('000000000'),
+	isWellFormed: isWellFormedGB,
 	check: checkGB,
 };
