@@ -1,6 +1,6 @@
 import { digitArray } from '../digits.js';
 
-// Hungary: HU + 8 digits — MOD 9 weighted
+// Hungary: HU + 8 digits — MOD 10 weighted
 function checkHU(n) {
 	const mults = [9, 7, 3, 1, 9, 7, 3, 1];
 	const total = digitArray(n).reduce((acc, d, i) => acc + d * mults[i], 0);

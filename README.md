@@ -87,6 +87,8 @@ Austria, Belgium, Bulgaria, Croatia, Cyprus, the Czech Republic, Denmark, Estoni
 
 Not supported: EU OSS scheme numbers (`EU…`) and Romanian personal numeric codes (CNP) used as VAT numbers.
 
+Bulgarian individuals' VAT numbers issued since 2024 may be rejected as `Invalid checksum`: they are made from a [service number of the National Revenue Agency](https://nra.bg/wps/portal/nra/actualno/NAP-promenia-slujebno-DDS-nomer-naFL), whose check digit rule we haven't found published. Company numbers are not affected.
+
 ## Testing
 
 `npm test` runs the test suite: valid and invalid numbers for every country, and numbers [jsvat](https://github.com/se-panfilov/jsvat) gets wrong. `npm run test:stdnum` downloads [python-stdnum](https://github.com/arthurdejong/python-stdnum)'s current test numbers (about 700 valid and 100 invalid) and checks that this library agrees with them; a weekly workflow runs it too.

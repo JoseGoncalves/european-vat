@@ -50,7 +50,8 @@ async function fetchLists(name) {
 const valid = [];
 const invalid = [];
 for (const { test, numbers } of await fetchLists('test_eu_vat.doctest')) {
-	// Lists tested with `not vat.is_valid(x)` or `not caught(x, …)` hold numbers expected to fail
+	// Each test lists the numbers that go against what is expected: `not vat.is_valid(x)` is
+	// for valid numbers, `not caught(x, …)` and `vat.is_valid(x)` for invalid ones
 	(/not vat\.is_valid/.test(test) ? valid : invalid).push(...numbers);
 }
 for (const [file, prefix] of [

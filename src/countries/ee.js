@@ -1,6 +1,6 @@
 import { digitArray } from '../digits.js';
 
-// Estonia: EE + 9 digits (starts with 10) — MOD 11
+// Estonia: EE + 9 digits (starts with 10) — MOD 10 weighted
 function checkEE(n) {
 	const mults = [3, 7, 1, 3, 7, 1, 3, 7, 1];
 	let total = 0;
