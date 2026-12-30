@@ -1,3 +1,4 @@
+import { isNumber } from '@sindresorhus/is';
 import { isDate } from '../dates.js';
 import { digitArray } from '../digits.js';
 
@@ -30,7 +31,7 @@ function checkBG(n) {
 	// EGN: YYMMDD + 4 digits, the month with 20 added for the 1800s, 40 for the 2000s
 	const month = Number(n.slice(2, 4));
 	const century = { 0: 1900, 1: 1800, 2: 2000 }[Math.floor(month / 20)];
-	if (century && isDate(century + Number(n.slice(0, 2)), month % 20, Number(n.slice(4, 6)))) {
+	if (isNumber(century) && isDate(century + Number(n.slice(0, 2)), month % 20, Number(n.slice(4, 6)))) {
 		const mults = [2, 4, 8, 5, 10, 9, 7, 3, 6];
 		let total = 0;
 		d.slice(0, 9).forEach((digit, i) => {
