@@ -18,5 +18,8 @@ export function checkGB(n) {
 export default {
 	name: 'United Kingdom',
 	regex: /^GB(\d{9}|\d{12}|GD[0-4]\d{2}|HA[5-9]\d{2})$/,
+	// The first 9 digits are above 000000000, whatever the branch (p. 8):
+	// https://bmf.gv.at/dam/jcr:d6794f8f-d321-43df-9840-1a841f9bf5dc/BMF_UID_Konstruktionsregeln_Stand_November%202020.pdf
+	isWellFormed: (n) => !n.startsWith('000000000'),
 	check: checkGB,
 };

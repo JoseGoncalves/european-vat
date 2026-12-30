@@ -55,6 +55,14 @@ describe('validateVAT', () => {
 		},
 	);
 
+	test.each(['GB000000000001', 'XI000000000001'])('rejects %s, a branch of a number made of zeros', (vat) => {
+		expect(validateVAT(vat)).toMatchObject({ valid: false, error: 'Invalid format' });
+	});
+
+	test.each(['GBGD000', 'XIGD000'])('accepts %s, as government departments start at 000', (vat) => {
+		expect(validateVAT(vat)).toMatchObject({ valid: true, vat });
+	});
+
 	test.each(['PT024895075', 'DK07440359'])('rejects %s, which starts with 0', (vat) => {
 		expect(validateVAT(vat)).toMatchObject({ valid: false, error: 'Invalid format' });
 	});
