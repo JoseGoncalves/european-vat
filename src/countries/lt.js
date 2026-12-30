@@ -4,45 +4,16 @@ import { digitArray } from '../digits.js';
 // others, companies and individuals), the last but one always 1:
 // https://e-seimas.lrs.lt/rs/legalact/TAD/TAIS.230814/ (points 37 and 38)
 function checkLT(n) {
-	if (n.length === 9) {
-		// Registered before 14 March 2004
-		const mults1 = [1, 2, 3, 4, 5, 6, 7, 8, 0];
-		const mults2 = [3, 4, 5, 6, 7, 8, 9, 1, 0];
-		const d = digitArray(n);
-		let total = 0;
-		d.slice(0, 8).forEach((digit, i) => {
-			total += digit * mults1[i];
-		});
-		let check = total % 11;
-		if (check === 10) {
-			total = 0;
-			d.slice(0, 8).forEach((digit, i) => {
-				total += digit * mults2[i];
-			});
-			check = total % 11 === 10 ? 0 : total % 11;
-		}
-		return check === d[8];
+	// A 9-digit number uses the first 8 weights. The second ones are for when the first give 10
+	const mults1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 2];
+	const mults2 = [3, 4, 5, 6, 7, 8, 9, 1, 2, 3, 4];
+	const d = digitArray(n.slice(0, -1));
+	let check = d.reduce((sum, digit, i) => sum + digit * mults1[i], 0) % 11;
+	if (check === 10) {
+		check = d.reduce((sum, digit, i) => sum + digit * mults2[i], 0) % 11;
+		if (check === 10) check = 0;
 	}
-	if (n.length === 12) {
-		// All others
-		const mults1 = [1, 2, 3, 4, 5, 6, 7, 8, 9, 1, 2];
-		const mults2 = [3, 4, 5, 6, 7, 8, 9, 1, 2, 3, 4];
-		const d = digitArray(n);
-		let total = 0;
-		d.slice(0, 11).forEach((digit, i) => {
-			total += digit * mults1[i];
-		});
-		let check = total % 11;
-		if (check === 10) {
-			total = 0;
-			d.slice(0, 11).forEach((digit, i) => {
-				total += digit * mults2[i];
-			});
-			check = total % 11 === 10 ? 0 : total % 11;
-		}
-		return check === d[11];
-	}
-	return false;
+	return check === Number(n.at(-1));
 }
 
 export default {

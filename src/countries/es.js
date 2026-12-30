@@ -25,15 +25,11 @@ function checkES(n) {
 		return last === controlLetters[num % 23];
 	}
 	// Personal K L M: the NIF check letter over the 7 digits
-	if (/^[KLM]\d{7}[A-Z]$/.test(n)) {
-		return last === controlLetters[parseInt(n.slice(1, 8), 10) % 23];
-	}
-	return false;
+	return last === controlLetters[parseInt(n.slice(1, 8), 10) % 23];
 }
 
 function checkESCIF(n) {
 	// n = type letter (1) + 7 digits + check char (1) = 9 chars total
-	const control = 'ABCDEFGHJNPQRSUVW';
 	let sum = 0;
 	// Iterate over the 7 middle digits (positions 1..7)
 	digitArray(n.slice(1, 8)).forEach((d, idx) => {
@@ -48,12 +44,8 @@ function checkESCIF(n) {
 		}
 	});
 	const check = (10 - (sum % 10)) % 10;
-	const checkLetter = CIF_LETTERS[check];
 	const last = n[n.length - 1];
-	if (control.includes(n[0])) {
-		return last === checkLetter || last === String(check);
-	}
-	return last === String(check);
+	return last === CIF_LETTERS[check] || last === String(check);
 }
 
 // A CIF's check character is accepted as a digit or a letter, and written as the

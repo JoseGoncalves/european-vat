@@ -58,7 +58,6 @@ function checkBG(n) {
 		});
 		const check = 11 - (total % 11);
 		if (check === 10) return false;
-		if (check === 11 && d[9] === 0) return true;
 		return check % 11 === d[9];
 	}
 }
