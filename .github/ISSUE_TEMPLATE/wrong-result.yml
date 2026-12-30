@@ -37,4 +37,5 @@ body:
     id: version
     attributes:
       label: Version
-      placeholder: 0.1.0
+      description: The version `npm ls european-vat` shows.
+      placeholder: x.y.z

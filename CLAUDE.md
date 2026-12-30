@@ -32,4 +32,4 @@ Same setup as `vue-keycloak`: releases are **triggered manually** with the `Rele
 
 semantic-release and its `changelog` and `git` plugins are **not dependencies**: `release.yml` runs them with `npx -p`, pinned by major version, so the copy of npm they bundle (and its audit warnings) stays out of `npm install`. Bump the majors there by hand (Dependabot doesn't see them). semantic-release 26 needs Node ≥ 26.13, which the workflow uses.
 
-The first version, `0.1.0`, is published by hand, since a trusted publisher is configured in the package's settings on npmjs.com, which exist only once the package does. It is tagged `v0.1.0`, so semantic-release continues from it. It does not treat 0.x specially: the first `breaking:` commit releases 1.0.0.
+The first version, `0.1.0`, was published and tagged by hand, since a trusted publisher can only be configured on npmjs.com once the package exists. Every version since comes from the workflow.

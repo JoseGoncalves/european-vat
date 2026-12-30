@@ -12,7 +12,16 @@ A report that a number is valid is only acted on with such a source: a number ca
 
 ## Changing the code
 
-Each country is one module in `src/countries/`, with its name, its format (a regular expression whose first group is the number without the prefix) and its check function. A fix comes with tests: add the number to `test/numbers.js`, under `valid` or `invalid` for its country.
+Each country is one module in `src/countries/`, with its name, its format (a regular expression whose first group is the number without the prefix) and its check function. Two more functions are optional:
+
+- `isWellFormed`, for format rules that a regular expression can't express or would make hard to read, such as birth dates. Link the official source of the rule in a comment;
+- `canonical`, for countries whose numbers can be written in more than one way: it gives the one spelling returned as `vat`. Changing it for a number that is already valid is a breaking change, as apps store that value.
+
+A fix comes with tests: add the number to `test/numbers.js`, for its country, under:
+
+- `valid`;
+- `invalid`, if it has the right format but wrong check digits (`Invalid checksum`);
+- `malformed`, if it has a part that is never issued, whatever its check digits (`Invalid format`).
 
 ```sh
 npm install
